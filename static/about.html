@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriScan AI - À Propos</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <nav class="navbar glass-nav">
+        <div class="logo">
+            <div class="logo-icon-wrap"><i class="fa-solid fa-leaf"></i></div>
+            <span class="logo-text">AgriScan <span class="gradient-text">AI</span></span>
+        </div>
+        
+        <div class="nav-links desktop-only">
+            <a href="/" class="nav-link" data-i18n="nav_home">Accueil</a>
+            <a href="/about" class="nav-link active" data-i18n="nav_about">À Propos</a>
+        </div>
+
+        <div class="nav-actions">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <button id="lang-ar" class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+                <button id="lang-fr" class="lang-btn active" onclick="setLanguage('fr')">Fr</button>
+            </div>
+            
+            <!-- Badges removed as requested -->
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <a href="/" class="nav-link" data-i18n="nav_home">Accueil</a>
+        <a href="/about" class="nav-link active" data-i18n="nav_about">À Propos</a>
+    </div>
+
+    <main class="dashboard about-dashboard">
+        <header class="dashboard-header" style="margin-bottom: 2rem;">
+            <h2 class="title-slide-up" data-i18n="about_title">À Propos du <span class="gradient-text">Projet</span></h2>
+            <p class="subtitle-fade-in" data-i18n="about_subtitle">Découvrez la technologie et l'équipe derrière cette solution.</p>
+        </header>
+
+        <div class="dashboard-content about-content">
+            <div class="panel glass-panel delay-1 mission-panel">
+                <h3 data-i18n="mission_title"><i class="fa-solid fa-bullseye"></i> Notre Mission</h3>
+                <p data-i18n="mission_text" class="text-large" style="margin: 1rem 0; font-size: 1.1rem; line-height: 1.6; color: var(--text-muted);">
+                    AgriScan AI est une solution novatrice conçue pour aider les agriculteurs à diagnostiquer rapidement et précisément les maladies des plantes. Grâce aux CNN, nous offrons un outil de pointe accessible pour protéger les cultures.
+                </p>
+                <div class="tech-stack" style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                    <span class="badge glow-badge"><i class="fa-brands fa-python"></i> PyTorch</span>
+                    <span class="badge glow-badge"><i class="fa-solid fa-server"></i> Flask API</span>
+                    <span class="badge glow-badge"><i class="fa-brands fa-js"></i> Vanilla JS</span>
+                    <span class="badge glow-badge"><i class="fa-solid fa-network-wired"></i> CNN</span>
+                </div>
+            </div>
+
+            <div class="panel glass-panel delay-2 team-panel">
+                <h3 data-i18n="team_title" class="team-heading"><i class="fa-solid fa-users"></i> L'équipe de Réalisation</h3>
+                <p class="text-large" style="margin: 1rem 0; font-size: 1.2rem; line-height: 1.8; color: var(--text-main);">
+                    <span data-i18n="team_subtitle" style="color: var(--text-muted);">Ce projet a été imaginé et construit avec passion par :</span>
+                    <br><strong style="color: var(--primary); font-family: 'Outfit'; letter-spacing: 0.5px;">Farid Farchi &nbsp;|&nbsp; Hanane Morakib &nbsp;|&nbsp; Hafsa Lagmihi</strong>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="translations.js"></script>
+</body>
+</html>

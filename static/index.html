@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriScan AI - Plateforme de Diagnostic</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <nav class="navbar glass-nav">
+        <div class="logo">
+            <div class="logo-icon-wrap"><i class="fa-solid fa-leaf"></i></div>
+            <span class="logo-text">AgriScan <span class="gradient-text">AI</span></span>
+        </div>
+        
+        <div class="nav-links desktop-only">
+            <a href="/" class="nav-link active" data-i18n="nav_home">Accueil</a>
+            <a href="/about" class="nav-link" data-i18n="nav_about">À Propos</a>
+        </div>
+
+        <div class="nav-actions">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <button id="lang-ar" class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+                <button id="lang-fr" class="lang-btn active" onclick="setLanguage('fr')">Fr</button>
+            </div>
+            
+            <!-- Badges removed -->
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <a href="/" class="nav-link active" data-i18n="nav_home">Accueil</a>
+        <a href="/about" class="nav-link" data-i18n="nav_about">À Propos</a>
+    </div>
+
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <h2 class="title-slide-up" data-i18n="title_main">Diagnostic Végétal <span class="gradient-text">Avancé</span></h2>
+            <p class="subtitle-fade-in" data-i18n="subtitle">Propulsé par le Deep Learning pour une analyse instantanée de vos cultures.</p>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Left Column: Input -->
+            <div class="panel glass-panel input-panel delay-1">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-camera-retro"></i> <span data-i18n="panel_input">Source d'Analyse</span></h3>
+                    <button id="reset-btn" class="sm-btn hidden" onclick="resetApp()">
+                        <i class="fa-solid fa-rotate-right"></i> <span data-i18n="btn_reset">Réinitialiser</span>
+                    </button>
+                </div>
+                
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="upload-content-wrapper">
+                        <div class="icon-ring">
+                            <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        </div>
+                        <h4 class="primary-text" data-i18n="drag_drop_title">Glissez votre feuillage ici</h4>
+                        <p class="secondary-text" data-i18n="drag_drop_sub">ou cliquez pour parcourir (Max 5MB)</p>
+                    </div>
+                </div>
+
+                <div class="preview-zone hidden" id="preview-zone">
+                    <div class="image-wrapper">
+                        <img id="image-preview" src="" alt="Aperçu">
+                        <div class="scanner-hulu hidden" id="scanner-laser">
+                            <div class="scanner-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="analyze-btn" class="btn btn-magic" disabled>
+                    <span class="btn-content"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_analyze" id="btn_analyze_text">Lancer l'IA Diagnostique</span></span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="panel glass-panel result-panel delay-2">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-chart-pie"></i> <span data-i18n="panel_result">Rapport d'Inférence</span></h3>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="floating-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <p data-i18n="empty_state_text">L'IA attend votre image pour livrer son verdict.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="hex-loader">
+                        <svg viewBox="0 0 86 100">
+                            <polygon points="43 0 86 25 86 75 43 100 0 75 0 25"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="gradient-text" data-i18n="loading_title">Réseau de Neurones Actif...</h3>
+                    <span class="loading-step pulse-text" data-i18n="loading_step">Extraction des caractéristiques profondes</span>
+                </div>
+
+                <!-- Results Data -->
+                <div class="results-data hidden" id="results-data">
+                    <div class="result-card" id="status-card">
+                        <div class="status-icon-wrapper" id="status-icon-wrapper">
+                            <i class="fa-solid fa-check" id="status-icon"></i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-label" data-i18n="status_label">Bilan de Santé</span>
+                            <h2 class="status-val" id="status-val" data-i18n="status_healthy_val">Excellente</h2>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-box glass-box">
+                            <span class="detail-label"><i class="fa-solid fa-tag"></i> <span data-i18n="detail_ai_label">Identification</span></span>
+                            <strong class="detail-val" id="pred-val">Tomate</strong>
+                        </div>
+                        <div class="detail-box glass-box">
+                            <span class="detail-label"><i class="fa-solid fa-bullseye"></i> <span data-i18n="detail_ai_conf">Précision IA</span></span>
+                            <strong class="detail-val gradient-text" id="conf-val">98.5%</strong>
+                        </div>
+                    </div>
+
+                    <div class="confidence-bar-container glass-box">
+                        <div class="conf-labels">
+                            <span data-i18n="conf_score_label">Score de Certitude</span>
+                            <span id="conf-percentage" class="glow-text">98.5%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="conf-progress">
+                                <div class="progress-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-box glass-box" id="recommendation-box">
+                        <h4 class="rec-title" id="rec-title-wrap"><i class="fa-solid fa-lightbulb"></i> <span id="rec-title" data-i18n="rec_title_healthy">Action Requise</span></h4>
+                        <p id="rec-text" data-i18n="rec_text_healthy">La plante est en parfaite condition. Maintenez vos cycles d'irrigation actuels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
